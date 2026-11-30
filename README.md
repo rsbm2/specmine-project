@@ -15,7 +15,7 @@ The outcome is **follow-up code PR activity**, not a direct measure of bug fixes
 
 The main analysis is in:
 
-- `specmine_clean_30_90_day_analysis.ipynb` — cleaned analysis notebook with filtering, implementation identification, follow-up outcome construction, descriptive analysis, sample-window comparisons, negative binomial regressions, and exports.
+- `analysis_final.ipynb` — cleaned analysis notebook with specification filtering and scoring, initial implementation identification, 30-/90-day follow-up outcome construction, descriptive analysis, visualizations, complete-window sample comparisons, negative binomial regressions, and exports.
 
 Run the notebook cells in order, from top to bottom.
 
@@ -51,7 +51,7 @@ A specification is considered eligible if it:
 3. Does not contain detected lorem ipsum or unfilled placeholders.
 4. Contains at least 2 of the 8 substantive features below.
 
-The eight binary substantive features are:
+The eleven binary substantive features used by the notebook are:
 
 - Requirements
 - Acceptance criteria
@@ -61,8 +61,11 @@ The eight binary substantive features are:
 - Overview
 - Edge cases
 - Dependencies
+- Non-goals
+- Out-of-scope items
+- User stories
 
-The specification quality score is the sum of these eight features (0–8). Because eligibility requires at least two substantive features, eligible specs have scores of at least 2.
+The specification quality score is the sum of these eleven features (0–11). Because eligibility requires at least two substantive features, eligible specs have scores of at least 2.
 
 ## Initial implementation and outcome construction
 
@@ -89,7 +92,7 @@ The confirmed data collection cutoff used by the notebook is **July 14, 2026 (UT
 
 The notebook reports retained and excluded counts and compares retained vs. excluded observations on available characteristics. These restrictions reduce right-censoring, but can introduce sample-selection differences because the longer window necessarily retains older implementations.
 
-Historical sample flow (from the data version previously analyzed; rerun the notebook to refresh these counts):
+Historical sample flow (from an earlier data/feature version; these figures are retained for reference and should not be treated as the current notebook's results. In particular, the earlier eligibility definition used eight substantive features, whereas the current notebook uses eleven. Rerun the notebook with the required Parquet files to obtain current counts):
 
 | Stage | Specifications |
 |---|---:|
@@ -140,10 +143,10 @@ Report effect estimates with confidence intervals and p-values. The analysis is 
    ```
 
 3. Place the required Parquet files in `data/` as described above.
-4. Open `specmine_clean_30_90_day_analysis.ipynb`.
+4. Open `analysis_final.ipynb`.
 5. Run all cells from top to bottom.
 
-The notebook prints the sample sizes, descriptive results, and model summaries.
+The notebook prints sample sizes, filtering and attrition counts, descriptive statistics, correlations, and model summaries. It also generates figures for the quality-score distribution, follow-up outcome distributions and quality associations, sample construction, and model incidence rate ratios.
 
 ## Outputs
 
